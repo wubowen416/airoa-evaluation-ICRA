@@ -1251,6 +1251,27 @@ _CONFIGS = [
         num_workers=8,
         num_train_steps=1_300_000,
     ),
+    TrainConfig(
+        name="pi05_hsr_min",
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            action_dim=32,  # pi05 is trained with 32-dim actions
+            action_horizon=16,
+        ),
+        data=LeRobotHSRDataConfig(
+            repo_id="airoa-icra-shared/airoa-hsr-min",
+            assets=AssetsConfig(
+                asset_id="airoa-icra-shared/airoa-hsr-min",
+            ),
+            base_config=DataConfig(
+                prompt_from_task=True,
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),
+        batch_size=64,
+        num_workers=8,
+        num_train_steps=1_300_000,
+    ),
 ]
 
 if len({config.name for config in _CONFIGS}) != len(_CONFIGS):
