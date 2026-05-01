@@ -1251,6 +1251,26 @@ _CONFIGS = [
         num_workers=8,
         num_train_steps=1_300_000,
     ),
+    #
+    # Policy v1
+    #
+    TrainConfig(
+        name="pi05_airoa_v1",
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            action_dim=32,  # pi05 is trained with 32-dim actions
+            action_horizon=16,
+        ),
+        data=LeRobotHSRDataConfig(
+            assets=AssetsConfig(
+                asset_id="v1",
+            ),
+            base_config=DataConfig(
+                prompt_from_task=True,
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),
+    ),
 ]
 
 if len({config.name for config in _CONFIGS}) != len(_CONFIGS):
